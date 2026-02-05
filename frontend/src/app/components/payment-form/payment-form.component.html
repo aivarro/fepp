@@ -1,0 +1,90 @@
+<div class="card">
+  <h2>Makse Sisestamine</h2>
+
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="error-alert">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="recipient">Saaja *</label>
+      <input
+        type="text"
+        id="recipient"
+        formControlName="recipient"
+        placeholder="Sisesta saaja nimi"
+        [class.ng-invalid]="f['recipient'].invalid && f['recipient'].touched"
+      />
+      <span class="error-message" *ngIf="f['recipient'].invalid && f['recipient'].touched">
+        <span *ngIf="f['recipient'].errors?.['required']">Saaja nimi on nõutud</span>
+        <span *ngIf="f['recipient'].errors?.['minlength']">Saaja nimi peab olema vähemalt 2 tähemärki</span>
+        <span *ngIf="f['recipient'].errors?.['maxlength']">Saaja nimi ei saa olla pikem kui 255 tähemärki</span>
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="iban">Saaja Konto (IBAN) *</label>
+      <input
+        type="text"
+        id="iban"
+        formControlName="iban"
+        placeholder="GB82 WEST 1234 5698 7654 32"
+        (blur)="formatIban()"
+        [class.ng-invalid]="f['iban'].invalid && f['iban'].touched"
+      />
+      <span class="error-message" *ngIf="f['iban'].invalid && f['iban'].touched">
+        <span *ngIf="f['iban'].errors?.['required']">IBAN on nõutud</span>
+        <span *ngIf="f['iban'].errors?.['pattern']">Vale IBAN formaat (nt, GB82WEST12345698765432)</span>
+      </span>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="amount">Summa *</label>
+        <input
+          type="number"
+          id="amount"
+          formControlName="amount"
+          placeholder="100.00"
+          step="0.01"
+          min="0.01"
+          [class.ng-invalid]="f['amount'].invalid && f['amount'].touched"
+        />
+        <span class="error-message" *ngIf="f['amount'].invalid && f['amount'].touched">
+          <span *ngIf="f['amount'].errors?.['required']">Summa on nõutud</span>
+          <span *ngIf="f['amount'].errors?.['min']">Summa peab olema suurem kui 0</span>
+          <span *ngIf="f['amount'].errors?.['max']">Summa on liiga suur</span>
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="currency">Valuuta *</label>
+        <select id="currency" formControlName="currency">
+          <option *ngFor="let curr of currencies" [value]="curr">{{ curr }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Kirjeldus</label>
+      <input
+        type="text"
+        id="description"
+        formControlName="description"
+        placeholder="Valikuline makse kirjeldus"
+        [class.ng-invalid]="f['description'].invalid && f['description'].touched"
+      />
+      <span class="error-message" *ngIf="f['description'].invalid && f['description'].touched">
+        <span *ngIf="f['description'].errors?.['maxlength']">Kirjeldus ei saa olla pikem kui 500 tähemärki</span>
+      </span>
+    </div>
+
+    <button type="submit" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Makse on teostamisel...' : 'Teosta Makse' }}
+    </button>
+  </form>
+</div>

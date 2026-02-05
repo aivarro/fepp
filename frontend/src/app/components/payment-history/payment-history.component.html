@@ -1,0 +1,46 @@
+<div class="card">
+  <h2>Maksete Ajalugu</h2>
+
+  <div *ngIf="errorMessage" class="error-alert">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    Laen maksete ajalugu...
+  </div>
+
+  <div *ngIf="!isLoading && payments.length === 0" class="empty-state">
+    <p>Makseid ei leitud. Tee ülal oma esimene makse.</p>
+  </div>
+
+  <div *ngIf="!isLoading && payments.length > 0" class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Kellaaeg</th>
+          <th>Saaja</th>
+          <th>IBAN</th>
+          <th>Summa</th>
+          <th>Valuuta</th>
+          <th>Rakendunud Tasu</th>
+          <th>Kogusumma</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let payment of payments">
+          <td>{{ formatDate(payment.createdAt) }}</td>
+          <td>{{ payment.recipient }}</td>
+          <td>{{ maskIban(payment.iban) }}</td>
+          <td>{{ formatAmount(payment.amount) }}</td>
+          <td>
+            <span [class]="getCurrencyClass(payment.currency)">
+              {{ payment.currency }}
+            </span>
+          </td>
+          <td>{{ formatAmount(payment.fee) }}</td>
+          <td><strong>{{ formatAmount(payment.totalAmount) }}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
